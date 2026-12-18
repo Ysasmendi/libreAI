@@ -84,7 +84,7 @@ public final class SetupActivity extends Activity {
         scroll.addView(content);
         setContentView(scroll);
 
-        heading("PulsaVoz", 36, 0);
+        heading(getString(R.string.app_name), 36, 0);
         paragraph(content, "Elige qué abrir al mantener pulsado tu AirPod.", MUTED, 16, 5);
 
         LinearLayout card = new LinearLayout(this);
@@ -112,7 +112,8 @@ public final class SetupActivity extends Activity {
             button(content, "Usar como asistente de Android", false, 5,
                     this::openAssistantSettings);
         } else if (holdsRole) {
-            paragraph(content, "PulsaVoz es tu asistente de Android.", MINT, 14, 9);
+            paragraph(content, getString(R.string.assistant_role_active, getString(R.string.app_name)),
+                    MINT, 14, 9);
         }
         button(content, "Ayuda de conexión", false, 5, this::help);
     }
@@ -145,8 +146,7 @@ public final class SetupActivity extends Activity {
             return;
         }
         new AlertDialog.Builder(this).setTitle("Vincular la pulsación larga")
-                .setMessage("En el selector de Android, elige PulsaVoz y toca Siempre si aparece. "
-                        + "Si se abre directamente otro asistente, consulta la ayuda de conexión.")
+                .setMessage(getString(R.string.voice_picker_help, getString(R.string.app_name)))
                 .setNegativeButton("Cancelar", null)
                 .setPositiveButton("Continuar", (dialog, which) ->
                         tryStart(new Intent(Intent.ACTION_VOICE_COMMAND)))

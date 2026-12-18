@@ -1,5 +1,7 @@
 <resources>
-    <string name="app_name">PulsaVoz</string>
+    <string name="app_name">One Touch AI</string>
+    <string name="assistant_role_active">%1$s es tu asistente de Android.</string>
+    <string name="voice_picker_help">En el selector de Android, elige %1$s y toca Siempre si aparece. Si se abre directamente otro asistente, consulta la ayuda de conexión.</string>
     <style name="AppTheme" parent="android:style/Theme.Material.NoActionBar">
         <item name="android:fontFamily">sans</item>
         <item name="android:colorAccent">#B8F3DE</item>
