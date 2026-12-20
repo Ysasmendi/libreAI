@@ -1,0 +1,12 @@
+<resources>
+    <color name="ink">#0C1317</color>
+    <color name="paper">#F1F8F7</color>
+    <color name="muted">#ADC0C2</color>
+    <color name="surface">#162226</color>
+    <color name="raised">#213337</color>
+    <color name="line">#2B3D41</color>
+    <color name="mint">#8AF2CC</color>
+    <color name="mint_ink">#092E28</color>
+    <color name="notice">#FFD094</color>
+    <color name="ripple">#32FFFFFF</color>
+</resources>

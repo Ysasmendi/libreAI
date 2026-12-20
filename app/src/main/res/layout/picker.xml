@@ -1,0 +1,34 @@
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools" tools:context=".PickerActivity"
+    tools:theme="@style/PickerTheme"
+    android:id="@+id/screen" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="#99000000">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:layout_gravity="bottom" android:paddingVertical="10dp"
+        android:layout_margin="10dp" android:background="@drawable/sheet" android:clickable="true"
+        android:focusable="true" android:focusableInTouchMode="true">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:paddingStart="20dp" android:paddingEnd="8dp" android:gravity="center_vertical">
+            <TextView android:id="@+id/title" style="@style/Text.Heading" android:layout_width="0dp"
+                android:layout_weight="1" />
+            <ImageButton android:id="@+id/close" style="@style/IconAction" android:src="@drawable/ic_close"
+                android:contentDescription="@string/cancel" />
+        </LinearLayout>
+        <TextView android:id="@+id/hint" style="@style/Text.Body" android:paddingHorizontal="20dp"
+            android:paddingBottom="10dp" />
+        <EditText android:id="@+id/search" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:minHeight="48dp" android:layout_marginHorizontal="14dp" android:layout_marginBottom="6dp"
+            android:paddingHorizontal="15dp" android:paddingVertical="8dp" android:hint="@string/search"
+            android:importantForAutofill="no" android:inputType="textFilter" android:imeOptions="actionDone"
+            android:drawableStart="@drawable/ic_search" android:drawablePadding="10dp"
+            android:background="@drawable/search" android:textSize="16sp" android:textColor="@color/paper"
+            android:textColorHint="@color/muted" />
+        <TextView android:id="@+id/empty" style="@style/Text.Body" android:padding="24dp"
+            android:text="@string/loading" android:gravity="center" android:accessibilityLiveRegion="polite" />
+        <ListView android:id="@+id/entries" android:layout_width="match_parent" android:layout_height="0dp"
+            android:layout_weight="1" android:divider="@null" android:scrollbars="vertical"
+            android:clipToPadding="false" android:paddingBottom="6dp" />
+        <Button android:id="@+id/picker_action" style="@style/Action" android:layout_marginHorizontal="14dp"
+            android:layout_marginTop="4dp" android:layout_marginBottom="4dp" android:visibility="gone" />
+    </LinearLayout>
+</FrameLayout>

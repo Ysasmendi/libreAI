@@ -1,0 +1,98 @@
+<resources>
+    <string name="app_name" translatable="false">LibreAI</string>
+    <string name="librepods" translatable="false">LibrePods</string>
+    <string name="gesture">Press and hold</string>
+    <string name="automatic">Automatic</string>
+    <string name="selector">Ask every time</string>
+    <string name="auto_hint">Press and hold your AirPod to open this assistant.</string>
+    <string name="app_hint">Opens the app. It may not start listening automatically.</string>
+    <string name="no_target">No app selected</string>
+    <string name="no_target_hint">Choose what opens when you press and hold your AirPod.</string>
+    <string name="target_unavailable">App unavailable</string>
+    <string name="missing_hint">The app has changed or is no longer available. Choose another option.</string>
+    <string name="choose_target">Choose an app</string>
+    <string name="change_target">Change app</string>
+    <string name="clear_target">Clear selection</string>
+    <string name="test_target">Test selected app</string>
+    <string name="test_selector">Preview app picker</string>
+    <string name="ask_every_time">Choose on each press</string>
+    <string name="ask_hint">Press and hold your AirPod to see all available options.</string>
+    <string name="favorites_hint">Pick a favorite each time you press and hold your AirPod.</string>
+    <string name="favorites_empty">Your favorites are no longer available. Showing all options.</string>
+    <string name="pick_favorites">Choose favorites</string>
+    <string name="edit_favorites">Edit favorites</string>
+    <string name="save_without_favorites">Save without favorites</string>
+    <plurals name="save_favorites">
+        <item quantity="one">Save %d favorite</item>
+        <item quantity="other">Save %d favorites</item>
+    </plurals>
+    <plurals name="favorites_count">
+        <item quantity="one">%d favorite</item>
+        <item quantity="other">%d favorites</item>
+    </plurals>
+    <string name="open_librepods">Open LibrePods</string>
+    <string name="assign_gesture">In LibrePods, choose “Digital Assistant” for the press-and-hold gesture on one AirPod.</string>
+    <string name="receiver">Expected app for voice commands</string>
+    <string name="last_command">Last command received</string>
+    <string name="no_command">None in the last 24 hours</string>
+    <string name="test_command">Test Android voice command</string>
+    <string name="test_title">Test the connection</string>
+    <string name="test_help">This sends Android the same voice command as LibrePods. If Android asks, choose LibreAI. Select “Always” if you also want LibreAI to handle other compatible voice commands.\n\nThen press and hold an AirPod with your phone unlocked.</string>
+    <string name="continue_action">Continue</string>
+    <string name="cancel">Cancel</string>
+    <string name="back">Back</string>
+    <string name="save">Save</string>
+    <string name="save_open">Save and open</string>
+    <string name="try_first">Test</string>
+    <string name="selected">Selected</string>
+    <string name="entry_summary" translatable="false">%1$s · %2$s</string>
+    <string name="confirm_detail" translatable="false">%1$s\n%2$s\n\n%3$s</string>
+    <string name="settings_title">Connection and settings</string>
+    <string name="mode_assist">Assistant</string>
+    <string name="mode_voice">Voice command</string>
+    <string name="mode_app">Open app</string>
+    <string name="voice_description">Tap “Test” to see if the assistant starts listening right away.</string>
+    <string name="picker_title">Open with</string>
+    <string name="quick_title">Your favorites</string>
+    <string name="favorites_info">Select one or more options. Leave them all unchecked to see the full list on each press.</string>
+    <string name="first_info">Save your choice for this press and future presses.</string>
+    <string name="assist_info">This choice applies only to Android assistant requests.</string>
+    <string name="all_apps">Show all apps</string>
+    <string name="search">Search by app or package name</string>
+    <string name="pick_voice">Assistants and voice commands</string>
+    <string name="pick_app">Open an app</string>
+    <string name="empty">No matches found.</string>
+    <string name="loading">Finding apps…</string>
+    <string name="problem">Android couldn’t open this option.</string>
+    <string name="no_receiver">No compatible app found</string>
+    <string name="possible_picker">Android may ask you to choose</string>
+    <string name="predicted_here">Android is set to use LibreAI. Try the gesture with LibrePods open, then with it in the background.</string>
+    <string name="predicted_other">Android is set to use another app. Check its default settings and test the command again.</string>
+    <string name="predicted_chooser">If Android asks, choose LibreAI. Selecting “Always” may also affect other accessories.</string>
+    <string name="predicted_none">Check your default apps. Available options depend on your device and active profile.</string>
+    <string name="current_app_settings">Current app settings</string>
+    <string name="default_apps">Default apps</string>
+    <string name="librepods_version" translatable="false">LibrePods %1$s</string>
+    <string name="librepods_unknown">LibrePods not detected</string>
+    <string name="received">Request received</string>
+    <string name="requested">Launch requested</string>
+    <string name="choosing">Waiting for your choice</string>
+    <string name="missing">The selected option is no longer available</string>
+    <string name="rejected">Android blocked the launch</string>
+    <string name="expired">Request timed out before the app gained focus</string>
+    <string name="locked">Screen off or locked</string>
+    <string name="cancelled">Selection canceled</string>
+    <string name="clear_log">Clear last command</string>
+    <string name="diagnostics_tip">Clear the last command, then press and hold your AirPod. If no command appears, check the gesture in LibrePods and any background restrictions. The Android test also records a command if it reaches LibreAI.</string>
+    <string name="privacy">LibreAI saves only the last command, its time and its result on this device. The record expires after 24 hours. LibreAI can’t tell which device sent the command or whether the microphone is active.</string>
+    <string name="advanced">Android assistant</string>
+    <string name="role_active">LibreAI is your system assistant.</string>
+    <string name="role_inactive">LibreAI isn’t your system assistant. You can keep your current one.</string>
+    <string name="role_help">Changing your system assistant affects other phone gestures. LibrePods sends a separate voice command.</string>
+    <string name="open_role">Android assistant settings</string>
+    <string name="assist_override">App for Android assistant requests</string>
+    <string name="follow">Same as pressing and holding an AirPod</string>
+    <string name="set_override">Choose a different app</string>
+    <string name="reset_override">Use the same setting as AirPods</string>
+    <string name="version" translatable="false">LibreAI %1$s</string>
+</resources>

@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="dev.pulsavoz.bridge">
+    package="dev.pulsavoz.bridge" android:versionCode="4" android:versionName="0.2.1">
     <uses-sdk android:minSdkVersion="30" android:targetSdkVersion="35" />
     <queries>
+        <package android:name="me.kavishdevar.librepods" />
         <intent><action android:name="android.intent.action.VOICE_COMMAND" /></intent>
         <intent><action android:name="android.intent.action.ASSIST" /></intent>
         <intent>
@@ -10,14 +11,19 @@
             <category android:name="android.intent.category.LAUNCHER" />
         </intent>
     </queries>
-    <application android:allowBackup="false" android:label="@string/app_name"
-        android:icon="@drawable/ic_pulse" android:theme="@style/AppTheme">
+    <application android:allowBackup="false" android:fullBackupContent="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:localeConfig="@xml/locales_config"
+        android:label="@string/app_name" android:icon="@mipmap/ic_launcher" android:theme="@style/AppTheme">
         <activity android:name=".SetupActivity" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity android:name=".SettingsActivity" android:exported="false" />
+        <activity android:name=".PickerActivity" android:exported="false"
+            android:theme="@style/PickerTheme" android:windowSoftInputMode="adjustResize" />
         <activity android:name=".RouteActivity" android:exported="true"
             android:theme="@style/RouteTheme" android:noHistory="true"
             android:taskAffinity="" android:excludeFromRecents="true">
