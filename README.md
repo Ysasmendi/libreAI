@@ -1,11 +1,23 @@
 # LibreAI
 
-Elige qué abrir al mantener pulsado un AirPod con [LibrePods](https://github.com/librepods-org/librepods). LibreAI 0.2.0 es la actualización de One Touch AI. Funciona desde Android 11 y no solicita permisos. Para el gesto integrado revisado en LibrePods se necesita Android 13 o posterior.
+[English guide](README.en.md)
+
+Elige qué abrir al mantener pulsado un AirPod con [LibrePods](https://github.com/librepods-org/librepods). LibreAI 0.2.1 es la actualización bilingüe de One Touch AI. Funciona desde Android 11 y no solicita permisos. Para el gesto integrado revisado en LibrePods se necesita Android 13 o posterior.
 
 - **Automático** abre el destino guardado directamente. Puedes probar otro y volver al anterior sin cambiar el asistente global.
 - **Selector** pregunta en cada pulsación. Guarda tus favoritos para ver solo esas entradas y abrirlas con un toque. Sin favoritos verás la lista completa. Puedes buscar por nombre o paquete.
 
+## Idioma
+
+LibreAI sigue la lista de idiomas de Android. Usa el español o el inglés según el orden de preferencia del móvil. Si ninguno está en la lista, usa el inglés.
+
+En Android 13 o posterior puedes cambiar solo el idioma de LibreAI en **Ajustes → Aplicaciones → LibreAI → Idioma**. La ruta puede variar según el fabricante. Elige la opción predeterminada del sistema para volver al modo automático. En Android 11 y 12 se usa el idioma del sistema.
+
+Cambiar el idioma conserva los asistentes, favoritos y el último comando. Los nombres de las apps instaladas, sus interfaces y los diálogos de Android pueden aparecer en otro idioma.
+
 ## Instalación
+
+Si ya instalaste LibreAI 0.2.0, actualiza con el mismo tipo de APK y la misma firma para conservar tus preferencias.
 
 La versión normal usa el mismo identificador que One Touch AI, `dev.pulsavoz.bridge`. Android conserva la selección al actualizar con la misma firma. Si ya tienes una instalación con otra firma, puedes usar **LibreAI-Prueba.apk** en paralelo. Esta variante tiene preferencias independientes y su propio registro como receptor de voz. No necesitas desinstalar la anterior para probarla. Evita instalar las dos variantes de LibreAI a la vez porque ambas muestran el mismo nombre.
 
@@ -61,6 +73,6 @@ Para publicar con una clave propia, proporciona `LIBREAI_KEYSTORE`, `LIBREAI_KEY
 
 La primera ejecución necesita también Maven 3.9, `curl`, `unzip`, `sha512sum` y acceso a Maven Central y Google Maven. Usa Java 21 para la matriz completa de Robolectric. Si compilas con JDK 17, puedes indicar `JAVA_TEST=/ruta/a/jdk21/bin/java`. Para ejecutar solo Android 15 usa `API_LIST=35 ./tests/run.sh`. Las dependencias de las pruebas quedan en `build/test-cache` y no se incorporan al APK.
 
-La matriz cubre API 30, 33, 35 y 36. Incluye la migración de preferencias, los dos modos, búsquedas, favoritos, nombres duplicados, rotación, pérdida de foco, bloqueo, cambios de paquete, registro local y pruebas de resolución. Para validar un teléfono real hay que repetir las cuatro comprobaciones de conexión con sus asistentes instalados.
+La matriz cubre API 30, 33, 35 y 36. Comprueba los idiomas declarados en el APK, las variantes regionales, los plurales y el cambio de idioma con favoritos guardados. También incluye la migración de preferencias, los dos modos, búsquedas, nombres duplicados, rotación, pérdida de foco, bloqueo, cambios de paquete, registro local y pruebas de resolución. Para validar un teléfono real hay que repetir las cuatro comprobaciones de conexión con sus asistentes instalados.
 
 Inspiración para el manejo del selector de Android en [AssistMapper](https://github.com/amirzaidi/AssistMapper) y [AnyAssistant](https://github.com/tytydraco/AnyAssistant).

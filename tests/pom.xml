@@ -2,7 +2,7 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>dev.pulsavoz.bridge</groupId>
     <artifactId>libreai-tests</artifactId>
-    <version>0.2.0</version>
+    <version>0.2.1</version>
     <repositories>
         <repository><id>central</id><url>https://repo.maven.apache.org/maven2/</url></repository>
         <repository><id>google</id><url>https://dl.google.com/dl/android/maven2/</url></repository>

@@ -11,7 +11,10 @@ import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.pm.ActivityInfo;
 import android.content.pm.PackageManager;
+import android.content.res.Configuration;
+import android.content.res.XmlResourceParser;
 import android.net.Uri;
+import android.os.LocaleList;
 import android.os.PowerManager;
 import android.provider.Settings;
 import android.view.Display;
@@ -184,6 +187,116 @@ public class LibreAITest {
         assertTrue(dialog.isShowing());
         dialog.getButton(button).performClick();
         ShadowLooper.idleMainLooper();
+    }
+
+    private static String text(Activity activity, int id) {
+        return activity.<TextView>findViewById(id).getText().toString();
+    }
+
+    @Test @Config(qualifiers = "en-rUS")
+    public void englishSetupAndVoiceTestUseEnglishLabels() {
+        var ui = setup();
+        assertEquals("Automatic", text(ui, R.id.automatic));
+        assertEquals("Ask every time", text(ui, R.id.selector));
+        assertEquals("Choose an app", text(ui, R.id.choose));
+        assertEquals("Connection and settings", ui.findViewById(R.id.settings).getContentDescription());
+        press(ui, R.id.test_command);
+        var dialog = ShadowAlertDialog.getLatestAlertDialog();
+        assertEquals("Continue", dialog.getButton(AlertDialog.BUTTON_POSITIVE).getText().toString());
+        assertEquals("Cancel", dialog.getButton(AlertDialog.BUTTON_NEGATIVE).getText().toString());
+    }
+
+    @Test @Config(qualifiers = "es-rMX")
+    public void regionalSpanishCoversFavoritesSearchAndAccessibility() {
+        var ui = setup();
+        assertEquals("Automático", text(ui, R.id.automatic));
+        press(ui, R.id.selector);
+        assertEquals("Elegir favoritos", text(ui, R.id.choose));
+        assertEquals("Probar selector", ui.findViewById(R.id.try_selection).getContentDescription());
+        var editor = picker(Purpose.FAVORITES);
+        assertEquals("Buscar app o paquete", editor.<EditText>findViewById(R.id.search).getHint().toString());
+        assertEquals("Guardar sin favoritos", text(editor, R.id.picker_action));
+        choose(editor, ASSIST);
+        assertEquals("Guardar 1 favorito", text(editor, R.id.picker_action));
+        choose(editor, OTHER);
+        assertEquals("Guardar 2 favoritos", text(editor, R.id.picker_action));
+    }
+
+    @Test @Config(qualifiers = "fr-rFR")
+    public void unsupportedLanguageFallsBackToEnglish() {
+        var ui = setup();
+        assertEquals("Choose an app", text(ui, R.id.choose));
+        assertEquals("None in the last 24 hours", text(ui, R.id.receipt));
+        var editor = picker(Purpose.FAVORITES);
+        choose(editor, VOICE);
+        assertEquals("Save 1 favorite", text(editor, R.id.picker_action));
+        choose(editor, OTHER);
+        assertEquals("Save 2 favorites", text(editor, R.id.picker_action));
+    }
+
+    @Test @Config(qualifiers = "es-rES")
+    public void changingLanguageKeepsRoutingAndTranslatesTheLastCommand() {
+        routing.select(false, ASSIST);
+        routing.select(true, OTHER);
+        routing.setAsks(true);
+        routing.setFavorites(Set.of(VOICE.key(), OTHER.key()));
+        long receipt = diagnostics.receive(Intent.ACTION_VOICE_COMMAND);
+        diagnostics.update(receipt, Outcome.REQUESTED);
+        var home = create(SetupActivity.class, new Intent(Intent.ACTION_MAIN)).setup();
+        assertEquals("2 favoritos", text(home.get(), R.id.target));
+        assertEquals("Apertura solicitada", text(home.get(), R.id.outcome));
+        RuntimeEnvironment.setQualifiers("en-rGB");
+        home.recreate();
+        assertEquals("2 favorites", text(home.get(), R.id.target));
+        assertEquals("Launch requested", text(home.get(), R.id.outcome));
+        assertTrue(text(home.get(), R.id.receipt).startsWith("Voice command · "));
+        assertEquals(receipt, diagnostics.last().time());
+        assertEquals(ASSIST.key(), routing.destination());
+        assertEquals(OTHER.key(), routing.assistOverride());
+        assertEquals(Set.of(VOICE.key(), OTHER.key()), routing.favorites());
+        var quick = picker(gesture());
+        assertEquals("Your favorites", text(quick, R.id.title));
+        choose(quick, OTHER);
+        assertEquals(B, shadow.getNextStartedActivity().getComponent());
+    }
+
+    @Test public void bilingualPhoneUsesTheFirstSupportedLanguage() {
+        Configuration config = new Configuration();
+        config.setLocales(LocaleList.forLanguageTags("es-ES,en-US"));
+        assertEquals("Automático", app.createConfigurationContext(config).getString(R.string.automatic));
+        config.setLocales(LocaleList.forLanguageTags("en-GB,es-ES"));
+        assertEquals("Automatic", app.createConfigurationContext(config).getString(R.string.automatic));
+        config.setLocales(LocaleList.forLanguageTags("fr-FR,es-MX"));
+        assertEquals("Automático", app.createConfigurationContext(config).getString(R.string.automatic));
+    }
+
+    @Test public void packagedManifestOffersEnglishAndSpanishToAndroid() throws Exception {
+        // Robolectric's legacy PackageParser drops localeConfig. Check the compiled APK directly.
+        String android = "http://schemas.android.com/apk/res/android";
+        int configId = 0;
+        try (var manifest = app.getAssets().openXmlResourceParser("AndroidManifest.xml")) {
+            while (manifest.next() != XmlResourceParser.END_DOCUMENT) {
+                if (manifest.getEventType() == XmlResourceParser.START_TAG
+                        && "application".equals(manifest.getName())) {
+                    configId = manifest.getAttributeResourceValue(android, "localeConfig", 0);
+                    break;
+                }
+            }
+        }
+        assertEquals(R.xml.locales_config, configId);
+        var languages = new ArrayList<String>();
+        try (var config = app.getResources().getXml(configId)) {
+            while (config.next() != XmlResourceParser.END_DOCUMENT) {
+                if (config.getEventType() != XmlResourceParser.START_TAG) continue;
+                if (config.getDepth() == 1) {
+                    assertEquals("locale-config", config.getName());
+                } else {
+                    assertEquals("locale", config.getName());
+                    languages.add(config.getAttributeValue(android, "name"));
+                }
+            }
+        }
+        assertEquals(List.of("en", "es"), languages);
     }
 
     @Test public void identityAndFiltersRemainCompatible() throws Exception {
